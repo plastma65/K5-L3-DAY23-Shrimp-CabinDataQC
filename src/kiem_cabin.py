@@ -59,7 +59,7 @@ def goi_module(ten_module, ten_ham, L):
         fn(L, flag)
 
 MODULE_NHOM = [
-    ("qc_hoso", "todo1"), ("qc_hoso", "todo2"), ("qc_hoso", "danh_tinh_nang_cao"),
+    ("qc_hoso", "danh_tinh"), ("qc_hoso", "todo1"), ("qc_hoso", "todo2"),
     ("qc_dms", "todo3"), ("qc_dms", "todo4"), ("qc_dms", "mar_kich_ban"),
     ("qc_bai3", "todo5"), ("qc_bai3", "vi_tri"),
     ("qc_day", "todo6"), ("qc_day", "oms_nang_cao"),
@@ -257,8 +257,9 @@ def main():
     ap.add_argument("lo"); ap.add_argument("--out", default="report.csv")
     a = ap.parse_args()
     L = nap_lo(a.lo)
-    # hoso_thieu_phieu_co_ban: bỏ khi qc_hoso.todo1 xong (README · Lab Assignment 1)
-    for fn in (hoso_danh_tinh_co_ban, hoso_thieu_phieu_co_ban, dms_bang_su_kien, oms_bai1_co_ban):
+    # Đã bỏ hoso_thieu_phieu_co_ban (thay bằng qc_hoso.todo1, README · Lab Assignment 1)
+    # và hoso_danh_tinh_co_ban (thay bằng qc_hoso.danh_tinh: không cờ "GPS tắt").
+    for fn in (dms_bang_su_kien, oms_bai1_co_ban):
         fn(L)
     for ten_module, ten_ham in MODULE_NHOM:
         goi_module(ten_module, ten_ham, L)
